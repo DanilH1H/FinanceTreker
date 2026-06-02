@@ -13,73 +13,10 @@
 - Локальное хранение в JSON-файле с атомарной записью и резервной копией
 - Полное покрытие юнит-тестами на xUnit
 
-## Архитектура
-
-Решение разделено на 4 проекта в стиле Core / Data / UI слоев и отдельного тестового проекта:
-
-- `src/FinTracker.Core` - доменные модели (`Account`, `Category`, `Transaction`), перечисления, интерфейсы сервисов, аналитика
-- `src/FinTracker.Data` - JSON-хранилище, DTO и мапперы, репозитории, инициализатор БД
-- `src/FinTracker.UI` - WinForms-приложение, MVVM через CommunityToolkit.Mvvm, графики на LiveCharts2
-- `tests/FinTracker.Tests` - xUnit-тесты для моделей, сервисов, репозиториев и ViewModel
-
-Межпроектные зависимости:
-- `Core` ничего не знает о других слоях
-- `Data` зависит от `Core`
-- `UI` зависит от `Core`
-- `Tests` зависит от всех трех
-
-## Стек
-
-- .NET 10, C# 13
-- Windows Forms, `net10.0-windows`
-- CommunityToolkit.Mvvm 8.4.2
-- LiveChartsCore.SkiaSharpView.WinForms 2.0.4
-- Microsoft.Extensions.DependencyInjection 10.0.8
-- xUnit
-
-## Структура
-
-```
-FinTracker.slnx
-src/
-  FinTracker.Core/
-    Models/
-    Enums/
-    Interfaces/
-    Services/
-  FinTracker.Data/
-    Storage/
-    Repositories/
-    DependencyInjection/
-  FinTracker.UI/
-    Forms/
-    ViewModels/
-    Services/
-    Infrastructure/
-tests/
-  FinTracker.Tests/
-    Core/
-    Data/
-    UI/
-docs/
-  ОперацииЗаСегодня.png
-  ВсеОперации.png
-  РаботаПоиска.png
-  ФормаДобавленияСтроки.png
-```
-
 ## Хранилище данных
 
 Данные сохраняются в JSON-файл:
 - Windows: `%LOCALAPPDATA%\FinTracker\fintracker.json`
-
-Особенности:
-- Атомарная запись через временный файл и `File.Replace`
-- Резервная копия `fintracker.json.bak` обновляется при каждом сохранении
-- При повреждении основного файла хранилище автоматически переключается на резервную копию
-- Доступ к файлу синхронизирован через `SemaphoreSlim`
-
-При первом запуске создаются счета по умолчанию (наличные, безналичный, криптовалюта) и 11 категорий.
 
 ## Скриншоты
 
@@ -109,7 +46,3 @@ dotnet run --project src/FinTracker.UI
 ```bash
 dotnet test FinTracker.slnx
 ```
-
-## Лицензия
-
-Учебный проект.
