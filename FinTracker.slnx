@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FinTracker.Core/FinTracker.Core.csproj" />
+    <Project Path="src/FinTracker.Data/FinTracker.Data.csproj" />
+    <Project Path="src/FinTracker.UI/FinTracker.UI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FinTracker.Tests/FinTracker.Tests.csproj" />
+  </Folder>
+</Solution>

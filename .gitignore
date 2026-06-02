@@ -1,0 +1,54 @@
+## .NET / Visual Studio
+.vs/
+*.user
+*.userosscache
+*.suo
+*.userprefs
+*.sln.docstates
+
+## Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+[Bb]uild[Ll]og.*
+*.[Pp]ublish.xml
+
+## NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+*.lock.json
+
+## Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+coverage*.json
+coverage*.xml
+coverage*.info
+*.coverage
+
+## OS files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+## Rider / VS Code
+.idea/
+.vscode/
+*.swp
+*.swo
+
+## Local app data (financial data is generated at runtime)
+*.fintracker.json
+*.fintracker.json.bak
+
+## Misc
+*.log
+*.tmp
+*.bak
